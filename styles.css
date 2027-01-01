@@ -1,0 +1,502 @@
+:root {
+  /* Palette: Monochrome Brutalist Bento */
+  --bg: #09090b;          /* Deep matte off-black canvas */
+  --surface: #111113;     /* Slightly lifted card surface */
+  --border: #27272a;      /* Crisp 1px resting hairline */
+  --border-hover: #52525b;/* Subtle highlight on hover */
+  --text: #f4f4f5;        /* Primary crisp off-white ink */
+  --text-muted: #a1a1aa;  /* Secondary readable metadata (high contrast) */
+
+  /* Typography */
+  --font-display: "Syne", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Grid Rhythm */
+  --gap: 12px;
+  --radius: 6px;
+}
+/* 1. CLEAN RESET */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  background-image: radial-gradient(rgba(244, 244, 245, 0.08) 1px, transparent 1px);
+  background-size: 26px 26px;
+  color: var(--text);
+  font-family: var(--font-display);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 2. OUTER FRAME (keeps wide monitors calm and centered) */
+.page-shell {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* 3. TOP BAR */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 4px 20px;
+}
+
+.topbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.nav-link:hover {
+  color: var(--text-muted);
+}
+
+/* 4. THE 12-COLUMN BENTO ENGINE */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--gap);
+}
+
+/* Span helpers: read these like fractions of 12 */
+.span-8 { grid-column: span 8; }
+.span-7 { grid-column: span 7; }
+.span-6 { grid-column: span 6; }
+.span-5 { grid-column: span 5; }
+.span-4 { grid-column: span 4; }
+
+/* 5. CARD SURFACE (razor-thin 1px border, zero drop shadow) */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: border-color 0.25s ease;
+}
+
+.card:hover {
+  border-color: var(--border-hover);
+}
+
+/* 6. TYPOGRAPHY SYSTEM */
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+/* Syne is naturally wide: tight line-height & negative tracking make it punchy */
+.hero-title {
+  font-size: clamp(2rem, 4.1vw, 3.85rem); /* slightly calmer ceiling so lines breathe */
+  font-weight: 700;                       /* 700 opens letter gaps vs chunky 800 */
+  line-height: 1.14;                       /* clears the Q tail & separates lines cleanly */
+  letter-spacing: -0.01em;                /* stops letters from colliding horizontally */
+}
+
+.hero-subtitle {
+  max-width: 52ch;
+  font-size: 1rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono); /* mono keeps body super readable vs wide Syne */
+  line-height: 1.6;
+}
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-title {
+  font-size: clamp(1.25rem, 2vw, 1.7rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.card-desc {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* 7. HEIGHT & TEMPORARY WIREFRAME SLOTS */
+.hero-card {
+  justify-content: space-between;
+  min-height: 380px;
+  padding: 32px;                          /* extra frame air on desktop */
+  gap: 24px;
+}
+
+.status-card {
+  justify-content: space-between;
+}
+
+.status-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* 8. FOOTER */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 4px 8px;
+}
+
+/* ===== DAY 3: TEXTURE, GRAPHICS & INTERACTIVE POLISH ===== */
+
+/* Status pill + subtle breathing dot */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+}
+
+.pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e4e4e7;
+  animation: pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.8); }
+}
+
+.mini-rule {
+  height: 1px;
+  background: var(--border);
+  margin: 6px 0;
+}
+
+/* Live Crete clock container */
+.clock-box {
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.clock-time {
+  font-family: var(--font-mono);
+  font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Monochrome-to-color media frames */
+.media-frame {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: #0d0d0f;
+}
+
+.media-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  filter: grayscale(100%) contrast(1.06);
+  transform: scale(var(--img-scale, 1));
+  transition: filter 0.4s ease, transform 0.5s ease;
+}
+
+/* Tighter crop for the wide mint-green Retirement Calculator screenshot */
+.media-frame img.img-crop-tight {
+  --img-scale: 1.25;
+  --img-hover-scale: 1.3;
+}
+
+.project-card:hover .media-frame img {
+  filter: grayscale(0%) contrast(1.02);
+  transform: scale(var(--img-hover-scale, 1.03));
+}
+
+.project-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Data stat strips */
+.stat-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  margin-top: 4px;
+}
+
+.stat-strip-compact {
+  grid-template-columns: repeat(2, 1fr);
+  margin-top: auto;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stat-val {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+/* Minimal hairline tags */
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 4px 8px;
+}
+
+/* Archive ledger rows */
+.ledger-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.ledger-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+}
+
+.ledger-title {
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+
+/* Contact card & crisp action buttons */
+.contact-card {
+  justify-content: space-between;
+}
+
+.contact-note {
+  margin-top: 8px;
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.action-btn {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.05em;
+  padding: 10px 14px;
+  border: 1px solid var(--border-hover);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.action-btn:hover,
+.action-btn:focus-visible {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+  outline: none;
+}
+
+.action-primary {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+
+.action-primary:hover {
+  opacity: 0.85;
+}
+
+/* ===== DAY 4: CASE-STUDY DRAWER & TRIGGERS ===== */
+
+.card[data-project] {
+  cursor: pointer;
+}
+
+.drawer-trigger {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 6px 0 0;
+  background: none;
+  border: none;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.card[data-project]:hover .drawer-trigger,
+.drawer-trigger:focus-visible {
+  color: var(--text-muted);
+  transform: translateX(4px);
+  outline: none;
+}
+
+/* Native <dialog> styled as right-side editorial drawer */
+.case-drawer {
+  margin: 0 0 0 auto;
+  width: min(640px, 100vw);
+  height: 100vh;
+  height: 100dvh;
+  max-width: 100vw;
+  max-height: 100dvh;
+  border: none;
+  border-left: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 0;
+  overflow-y: auto;
+}
+
+.case-drawer[open] {
+  animation: drawerSlide 0.28s ease-out;
+}
+
+.case-drawer::backdrop {
+  background: rgba(9, 9, 11, 0.78);
+  backdrop-filter: blur(4px);
+}
+
+@keyframes drawerSlide {
+  from { opacity: 0; transform: translateX(28px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Lock background scroll while drawer is open */
+body:has(.case-drawer[open]) {
+  overflow: hidden;
+}
+
+.drawer-inner {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-height: 100%;
+}
+
+.drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 16px;
+}
+
+.drawer-title {
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.drawer-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 16px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+}
+
+.drawer-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.drawer-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.drawer-section h3 {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  color: var(--text);
+}
+
+/* 9. RESPONSIVE COLLAPSE (tablets & phones) */
+@media (max-width: 900px) {
+  .span-8, .span-7, .span-6, .span-5, .span-4 {
+    grid-column: span 12;
+  }
+
+  .hero-card {
+    padding: 24px;
+  }
+
+  .hide-mobile {
+    display: none;
+  }
+
+  .ledger-row {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .stat-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

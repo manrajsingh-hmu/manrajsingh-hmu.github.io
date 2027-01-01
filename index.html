@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manraj Singh — Data &amp; Back-End Portfolio</title>
+
+  <!-- Load ONLY 2 font families: Syne (Display) + JetBrains Mono (Metadata) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Syne:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+  <script src="data.js" defer></script>
+  <script src="main.js" defer></script>
+  
+</head>
+<body>
+  <div class="page-shell">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <a href="#top" class="mono-label brand">MANRAJ SINGH</a>
+      <nav class="topbar-nav" aria-label="Primary navigation">
+        <span class="mono-label muted hide-mobile">CRETE, GR · 2027</span>
+        <a href="#work" class="mono-label nav-link">WORK</a>
+        <a href="#contact" class="mono-label nav-link">CONTACT</a>
+        <a href="assets/manraj-singh-cv.pdf" class="mono-label nav-link" target="_blank" rel="noopener">CV ↗</a>
+      </nav>
+    </header>
+
+    <!-- MAIN 12-COLUMN BENTO BOARD -->
+    <main id="top" class="bento">
+
+      <!-- ROW 1: HERO (8 cols + 4 cols) -->
+      <section class="card span-8 hero-card">
+        <p class="mono-label muted">00 // PORTFOLIO &amp; CV</p>
+        <h1 class="hero-title">DATA, CODE<br />&amp; QUIET<br />PRECISION.</h1>
+        <p class="hero-subtitle">
+          Final-year Management Science &amp; Technology student at ΕΛΜΕΠΑ
+          focused on data analysis and back-end development.
+        </p>
+      </section>
+
+      <aside class="card span-4 status-card">
+        <div class="card-head">
+          <span class="mono-label muted">STATUS</span>
+          <span class="mono-label status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            OPEN 2027
+          </span>
+        </div>
+
+        <div class="status-body">
+          <p class="mono-label">BSc Management Science &amp; Tech</p>
+          <p class="mono-label muted">HMU / ΕΛΜΕΠΑ · Agios Nikolaos</p>
+          <div class="mini-rule"></div>
+          <p class="mono-label">GPA 8.93 / 10</p>
+          <p class="mono-label muted">Semesters 3–6: 9.34–9.62 · Grad. June 2027</p>
+        </div>
+
+        <!-- Live Crete time (swap for monochrome portrait later anytime) -->
+        <div class="clock-box">
+          <span class="mono-label muted">CRETE, GR (EET/EEST)</span>
+          <span id="crete-clock" class="clock-time">--:--:--</span>
+        </div>
+      </aside>
+
+      <!-- ROW 2: FEATURED PROJECTS (7 cols + 5 cols) -->
+      <article data-project="punjab" id="work" class="card span-7 project-card">
+        <div class="card-head">
+          <span class="mono-label">01 // FEATURED</span>
+          <span class="mono-label muted">PYTHON · POWER BI</span>
+        </div>
+
+        <div class="media-frame">
+          <img
+            src="assets/punjab-air-quality.jpeg"
+            alt="Power BI dashboard analyzing Punjab air quality from 2017 to 2023"
+            loading="lazy"
+          />
+        </div>
+
+        <div class="project-meta">
+          <h2  class="card-title">Punjab Air Quality (2017–2023)</h2>
+          <p class="card-desc">
+            8-station CPCB analysis comparing stubble burning vs. year-round PM2.5.
+            Preserved missing sensor readings as nulls to avoid downward bias.
+          </p>
+          <div class="stat-strip">
+            <div class="stat-item">
+              <span class="stat-val">51.92</span>
+              <span class="mono-label muted">AVG PM2.5</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-val">59.40%</span>
+              <span class="mono-label muted">SEASONAL SPIKE</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-val">30.21%</span>
+              <span class="mono-label muted">DAYS &gt; 60 µG/M³</span>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="drawer-trigger" data-project="punjab">VIEW ANALYSIS →</button>
+      </article>
+
+      <article data-project="calculator" class="card span-5 project-card">
+        <div class="card-head">
+          <span class="mono-label">02 // WEB TOOL</span>
+          <span class="mono-label muted">HTML · CSS · JS</span>
+        </div>
+
+        <div class="media-frame">
+          <img
+            src="assets/retirement-calc.png"
+            alt="Retirement Savings Calculator web application interface"
+            class="img-crop-tight"
+            loading="lazy"
+          />
+        </div>
+
+        <div class="project-meta">
+          <h2  class="card-title">Retirement Savings Calculator</h2>
+          <p class="card-desc">
+            Client-side monthly savings planner with input validation, instant
+            euro calculation, and reset controls.
+          </p>
+          <div class="tag-row">
+            <span class="tag">JavaScript</span>
+            <span class="tag">Responsive UI</span>
+            <span class="tag">Bootstrap 4.6</span>
+          </div>
+        </div>
+        <button type="button" class="drawer-trigger" data-project="calculator">VIEW BREAKDOWN →</button>
+      </article>
+
+      <!-- ROW 3: SUPPORTING WORK (5 cols + 7 cols) -->
+      <article data-project="ai-study" class="card span-5 project-card">
+        <div class="card-head">
+          <span class="mono-label">03 // RESEARCH</span>
+          <span class="mono-label muted">ΔΕΤ 701 · 2026</span>
+        </div>
+        <h2  class="card-title">AI Tools &amp; Academic Performance</h2>
+        <p class="card-desc">
+          Collaborative 5-person research study examining how university students
+          use AI tools and how usage relates to academic outcomes.
+        </p>
+        <div class="stat-strip stat-strip-compact">
+          <div class="stat-item">
+            <span class="stat-val">101</span>
+            <span class="mono-label muted">RESPONDENTS</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-val">5</span>
+            <span class="mono-label muted">TEAM MEMBERS</span>
+          </div>
+        </div>
+        <button type="button" class="drawer-trigger" data-project="ai-study">READ STUDY →</button>
+      </article>
+
+      <article data-project="archive" class="card span-7">
+        <div class="card-head">
+          <span class="mono-label">04 // ARCHIVE &amp; EXPERIENCE</span>
+          <span class="mono-label muted">2023–2026</span>
+        </div>
+        <ul class="ledger-list">
+          <li class="ledger-row">
+            <span class="ledger-title">Workplace Skill Development Study</span>
+            <span class="mono-label muted">Retail Field Study · Dec 2026</span>
+          </li>
+          <li class="ledger-row">
+            <span class="ledger-title">Time-Series Modeling Coursework</span>
+            <span class="mono-label muted">Excel · gretl · Dec 2026</span>
+          </li>
+          <li class="ledger-row">
+            <span class="ledger-title">Pharmacy Site &amp; Web CV v1</span>
+            <span class="mono-label muted">HTML · CSS · Bootstrap 4.6</span>
+          </li>
+          <li class="ledger-row">
+            <span class="ledger-title">Sylvia Apartments — Operations &amp; Support</span>
+            <span class="mono-label muted">Seasonal · 2023–2026</span>
+          </li>
+        </ul>
+        <button type="button" class="drawer-trigger" data-project="archive">BROWSE ARCHIVE →</button>
+      </article>
+
+      <!-- ROW 4: SYSTEM + CONTACT (6 cols + 6 cols) -->
+      <section class="card span-6">
+        <p class="mono-label muted">HOW I THINK</p>
+        <h2 class="card-title">Verify first. Explain plainly.</h2>
+        <p class="card-desc">
+          I investigate problems solo, cross-check numbers across tools before
+          trusting outputs, and document results clearly.
+        </p>
+        <div class="tag-row">
+          <span class="tag">Python (MOOC 1–7)</span>
+          <span class="tag">Power BI</span>
+          <span class="tag">Excel</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">Databases</span>
+          <span class="tag">OOP (10/10)</span>
+          <span class="tag">ML (10/10)</span>
+        </div>
+      </section>
+
+      <section id="contact" class="card span-6 contact-card">
+        <div>
+          <p class="mono-label muted">CONTACT</p>
+          <h2 class="card-title">Let’s build something clear.</h2>
+          <p class="card-desc contact-note">
+            Available for junior Data Analyst, software, or back-end roles (2027).
+          </p>
+        </div>
+
+        <div class="contact-actions">
+          <button type="button" id="copy-email-btn" class="action-btn action-primary">
+            COPY EMAIL
+          </button>
+          <a href="mailto:singh.notsing11@gmail.com" class="action-btn">
+            MAILTO ↗
+          </a>
+          
+          <!-- Replace # with your real URLs before publishing -->
+          <a href="https://linkedin.com/in/manrajsingh-hmu" class="action-btn" target="_blank" rel="noopener">
+            LINKEDIN ↗
+          </a>
+          <a href="https://github.com/manrajsingh-hmu" class="action-btn" target="_blank" rel="noopener">
+            GITHUB ↗
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <span class="mono-label muted">© 2027 MANRAJ SINGH</span>
+      <span class="mono-label muted">BUILT WITH HTML, CSS &amp; VANILLA JS</span>
+    </footer>
+
+  </div>
+    <!-- SLIDE-OVER CASE STUDY DRAWER -->
+    <dialog id="case-drawer" class="case-drawer" aria-labelledby="drawer-title">
+    <div class="drawer-inner">
+        <div class="drawer-header">
+        <span id="drawer-kicker" class="mono-label muted"></span>
+        <button type="button" id="drawer-close" class="action-btn" aria-label="Close case study">
+            CLOSE [ESC]
+        </button>
+        </div>
+
+        <h2 id="drawer-title" class="drawer-title"></h2>
+        <p id="drawer-summary" class="card-desc"></p>
+
+        <div id="drawer-stats" class="drawer-stats"></div>
+        <div id="drawer-sections" class="drawer-sections"></div>
+        <div id="drawer-links" class="contact-actions"></div>
+    </div>
+    </dialog>
+</body>
+</html>
